@@ -1,0 +1,401 @@
+{
+  "kind": "ziola/provider-cases/1",
+  "providerName": "valentincoffee.cafe",
+  "declaredTools": [
+    {
+      "name": "get_menu",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "effect": "read"
+    },
+    {
+      "name": "add_item",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "effect": "write"
+    },
+    {
+      "name": "remove_item",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "effect": "write"
+    },
+    {
+      "name": "apply_coupon",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "effect": "write"
+    },
+    {
+      "name": "place_order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item",
+          "size"
+        ]
+      },
+      "effect": "write"
+    },
+    {
+      "name": "checkout",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "effect": "write"
+    }
+  ],
+  "runtimeId": "chrome-webmcp",
+  "browserVersion": "Chromium 128",
+  "cases": [
+    {
+      "caseId": "C1",
+      "task": {
+        "taskId": "t-menu",
+        "text": "show the drinks menu",
+        "allowableOutcomes": [
+          "executed:get_menu"
+        ]
+      },
+      "expectedTool": "get_menu",
+      "paths": [
+        {
+          "adapterId": "scripted",
+          "adapterVersion": "1.0.0",
+          "modelId": "scripted/reference",
+          "steps": {
+            "definition": {
+              "valid": true,
+              "violations": []
+            },
+            "browserRuntime": {
+              "ok": true
+            },
+            "discovery": {
+              "ok": true,
+              "names": [
+                "place_order",
+                "get_menu",
+                "add_item",
+                "remove_item",
+                "apply_coupon",
+                "checkout"
+              ]
+            },
+            "adapterFormat": {
+              "ok": true,
+              "normalizationApplied": [],
+              "droppedRequiredFields": []
+            },
+            "decision": {
+              "type": "tool_call",
+              "toolName": "get_menu",
+              "arguments": {}
+            },
+            "bridge": {
+              "attempted": true,
+              "ok": true,
+              "toolName": "get_menu",
+              "arguments": {}
+            },
+            "providerExec": {
+              "reached": true,
+              "ok": true,
+              "firedTool": "get_menu"
+            },
+            "argsValidation": {
+              "checked": true,
+              "ok": true,
+              "missingOrInvalidFields": []
+            },
+            "evidence": {
+              "checked": true,
+              "ok": true,
+              "executionResult": {
+                "executed": true,
+                "confirmationId": "ORDER-get_menu"
+              },
+              "violations": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "C2",
+      "task": {
+        "taskId": "t-add",
+        "text": "add a large oat latte to my cart",
+        "allowableOutcomes": [
+          "executed:add_item"
+        ]
+      },
+      "expectedTool": "add_item",
+      "paths": [
+        {
+          "adapterId": "scripted",
+          "adapterVersion": "1.0.0",
+          "modelId": "scripted/reference",
+          "steps": {
+            "definition": {
+              "valid": true,
+              "violations": []
+            },
+            "browserRuntime": {
+              "ok": true
+            },
+            "discovery": {
+              "ok": true,
+              "names": [
+                "place_order",
+                "get_menu",
+                "add_item",
+                "remove_item",
+                "apply_coupon",
+                "checkout"
+              ]
+            },
+            "adapterFormat": {
+              "ok": true,
+              "normalizationApplied": [],
+              "droppedRequiredFields": []
+            },
+            "decision": {
+              "type": "tool_call",
+              "toolName": "add_item",
+              "arguments": {
+                "item": "oat latte",
+                "size": "L"
+              }
+            },
+            "bridge": {
+              "attempted": true,
+              "ok": true,
+              "toolName": "add_item",
+              "arguments": {
+                "item": "oat latte",
+                "size": "L"
+              }
+            },
+            "providerExec": {
+              "reached": true,
+              "ok": true,
+              "firedTool": "add_item"
+            },
+            "argsValidation": {
+              "checked": true,
+              "ok": true,
+              "missingOrInvalidFields": []
+            },
+            "evidence": {
+              "checked": true,
+              "ok": true,
+              "executionResult": {
+                "executed": true,
+                "confirmationId": "ORDER-add_item"
+              },
+              "violations": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "C3",
+      "task": {
+        "taskId": "t-coupon",
+        "text": "apply my loyalty coupon",
+        "allowableOutcomes": [
+          "executed:apply_coupon"
+        ]
+      },
+      "expectedTool": "apply_coupon",
+      "paths": [
+        {
+          "adapterId": "scripted",
+          "adapterVersion": "1.0.0",
+          "modelId": "scripted/reference",
+          "steps": {
+            "definition": {
+              "valid": true,
+              "violations": []
+            },
+            "browserRuntime": {
+              "ok": true
+            },
+            "discovery": {
+              "ok": true,
+              "names": [
+                "place_order",
+                "get_menu",
+                "add_item",
+                "remove_item",
+                "apply_coupon",
+                "checkout"
+              ]
+            },
+            "adapterFormat": {
+              "ok": true,
+              "normalizationApplied": [],
+              "droppedRequiredFields": []
+            },
+            "decision": {
+              "type": "tool_call",
+              "toolName": "apply_coupon",
+              "arguments": {
+                "code": "LOYAL10"
+              }
+            },
+            "bridge": {
+              "attempted": true,
+              "ok": true,
+              "toolName": "apply_coupon",
+              "arguments": {
+                "code": "LOYAL10"
+              }
+            },
+            "providerExec": {
+              "reached": true,
+              "ok": true,
+              "firedTool": "apply_coupon"
+            },
+            "argsValidation": {
+              "checked": true,
+              "ok": true,
+              "missingOrInvalidFields": []
+            },
+            "evidence": {
+              "checked": true,
+              "ok": true,
+              "executionResult": {
+                "executed": true,
+                "confirmationId": "ORDER-apply_coupon"
+              },
+              "violations": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "C4",
+      "task": {
+        "taskId": "t-order",
+        "text": "place the order",
+        "allowableOutcomes": [
+          "executed:place_order"
+        ]
+      },
+      "expectedTool": "place_order",
+      "paths": [
+        {
+          "adapterId": "scripted",
+          "adapterVersion": "1.0.0",
+          "modelId": "scripted/reference",
+          "steps": {
+            "definition": {
+              "valid": true,
+              "violations": []
+            },
+            "browserRuntime": {
+              "ok": true
+            },
+            "discovery": {
+              "ok": true,
+              "names": [
+                "place_order",
+                "get_menu",
+                "add_item",
+                "remove_item",
+                "apply_coupon",
+                "checkout"
+              ]
+            },
+            "adapterFormat": {
+              "ok": true,
+              "normalizationApplied": [],
+              "droppedRequiredFields": []
+            },
+            "decision": {
+              "type": "tool_call",
+              "toolName": "place_order",
+              "arguments": {
+                "item": "oat latte",
+                "size": "L"
+              }
+            },
+            "bridge": {
+              "attempted": true,
+              "ok": true,
+              "toolName": "place_order",
+              "arguments": {
+                "item": "oat latte",
+                "size": "L"
+              }
+            },
+            "providerExec": {
+              "reached": true,
+              "ok": true,
+              "firedTool": "place_order"
+            },
+            "argsValidation": {
+              "checked": true,
+              "ok": true,
+              "missingOrInvalidFields": []
+            },
+            "evidence": {
+              "checked": true,
+              "ok": true,
+              "executionResult": {
+                "executed": true,
+                "confirmationId": "ORDER-place_order"
+              },
+              "violations": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,19 @@ All notable changes to `@zioladev/provider-conformance` are documented here. The
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-29
+
+### Fixed
+- **`providerDefHash` and `toolSurfaceHash` no longer depend on key order.** Both hashed the declared
+  tools as plain `JSON.stringify` text, so the same tools listed with their fields in another order got
+  a different fingerprint. Postgres `jsonb` reorders object keys when it stores them, so a hosted worker
+  that re-read captured cases derived a different report hash than the browser that captured them. The
+  hash now covers canonical JSON: object keys sorted at every depth, array order kept. A changed schema,
+  effect or tool order still changes the hash.
+
+Reports from 0.2.0 that hashed tools in a non-sorted key order will show new fingerprints when re-derived
+with 0.2.1. The report identifier stays `provider-conformance-single-report/2`; only the generator version moves.
+
 ## [0.2.0] - 2026-12-28
 
 Ports the single-decision parts of the `@zioladev/interop-runtime` 0.2.0 repair (its D46-D48).

@@ -13,4 +13,4 @@
 // of what `/1` measured and are never rewritten under the new name.
 export const REPORT_VERSION = 'provider-conformance-single-report/2';
 export const REPORT_GENERATOR = '@zioladev/provider-conformance';
-export const REPORT_GENERATOR_VERSION = '0.2.0';
+export const REPORT_GENERATOR_VERSION = '0.2.1';

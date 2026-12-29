@@ -1,11 +1,11 @@
 {
   "reportVersion": "provider-conformance-single-report/2",
   "reportGenerator": "@zioladev/provider-conformance",
-  "reportGeneratorVersion": "0.2.0",
+  "reportGeneratorVersion": "0.2.1",
   "generatedAt": "2026-08-09T00:00:00.000Z",
   "provider": {
     "name": "@example/sample-cafe",
-    "providerDefHash": "fnv1a:9f4fe6e5",
+    "providerDefHash": "fnv1a:9d3a5dc5",
     "declaredTools": [
       {
         "name": "place_order",
@@ -33,7 +33,7 @@
   "lane": {
     "runtimeId": "reference-runtime/1",
     "browserVersion": null,
-    "toolSurfaceHash": "fnv1a:022df758"
+    "toolSurfaceHash": "fnv1a:49f899de"
   },
   "cases": [
     {

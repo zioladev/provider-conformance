@@ -13,9 +13,28 @@ import { validateProvider } from './normalize.ts';
 import { REPORT_GENERATOR, REPORT_GENERATOR_VERSION, REPORT_VERSION } from './report-version.ts';
 import type { ToolDef } from './types.ts';
 
+/** JSON text with every object's keys sorted, recursively; array order is kept. Key order carries no
+ *  meaning in a tool definition, and stores such as Postgres jsonb rewrite it, so the fingerprint ignores it.
+ *  A real cycle (an object inside itself) throws; an object shared by two branches is written twice. */
+function canonicalJson(value: unknown): string {
+  const path = new Set<object>();
+  const walk = (v: unknown): unknown => {
+    if (v === null || typeof v !== 'object') return v;
+    if (path.has(v)) throw new TypeError('canonicalJson: circular structure');
+    path.add(v);
+    let out: unknown;
+    if (Array.isArray(v)) out = v.map(walk);
+    // Object.fromEntries defines each key as an own property, so a "__proto__" key is kept, not swallowed.
+    else out = Object.fromEntries(Object.keys(v as Record<string, unknown>).sort().map((key) => [key, walk((v as Record<string, unknown>)[key])]));
+    path.delete(v);
+    return out;
+  };
+  return JSON.stringify(walk(value));
+}
+
 /** A small, dependency-free stable hash (FNV-1a, hex) over canonical JSON. */
 function stableHash(value: unknown): string {
-  const json = JSON.stringify(value);
+  const json = canonicalJson(value);
   let h = 0x811c9dc5;
   for (let i = 0; i < json.length; i++) {
     h ^= json.charCodeAt(i);

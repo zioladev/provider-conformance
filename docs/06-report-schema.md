@@ -51,7 +51,7 @@ the second is what the runtime *exposed*. A mismatch is itself an observation (o
 {
   "reportVersion": "provider-conformance-single-report/2",
   "reportGenerator": "@zioladev/provider-conformance",
-  "reportGeneratorVersion": "0.2.0",
+  "reportGeneratorVersion": "0.2.1",
   "generatedAt": "<ISO-8601>",
   "provider": {
     "name": "@example/cafe-provider",

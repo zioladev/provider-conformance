@@ -1,7 +1,7 @@
 ```
 # Provider conformance report
 Provider: @example/sample-cafe
-Report: provider-conformance-single-report/2 (generator @zioladev/provider-conformance@0.2.0)
+Report: provider-conformance-single-report/2 (generator @zioladev/provider-conformance@0.2.1)
 Lane: reference-runtime/1
 Provider grade: PASS
 
