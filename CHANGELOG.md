@@ -4,6 +4,55 @@ All notable changes to `@zioladev/provider-conformance` are documented here. The
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-28
+
+Ports the single-decision parts of the `@zioladev/interop-runtime` 0.2.0 repair (its D46-D48).
+The trajectory parts are not ported: this package has no trajectory lane. The same observation can
+grade differently from 0.1.0, so this is a minor bump and the report identifier changes.
+
+### Fixed
+- **A root array's item type and enum are disclosed as unchecked.** They sit at the same depth as a
+  direct property of the root object, so they were reported as enforced, but `validateInput` only
+  checks the direct properties of an object argument.
+- **Shared evidence-contract regression cases.** 18 cases, byte-identical with interop-runtime's copy
+  and pinned by sha256 in both, so this package's copy of the evidence rule cannot drift from it.
+- **Replaying a capture no longer trusts its stored evidence verdict.** `evaluatePath` (and
+  `evaluateCase`) now re-runs the package's one evidence rule on the stored result before it
+  believes `evidence.ok`. Six invalid results carrying a stale `ok: true` used to score executed
+  with evidence PASS; they now fail the evidence contract. A stored `ok: false` is never upgraded.
+  The rule now matches interop-runtime's `checkExecutionEvidence`: a provider answering with
+  something that is not an object is graded instead of crashing the run, and any effect other than
+  `read` is checked as state-changing.
+- **A refused order no longer scores as a success.** A provider answering `executed: false` (sold
+  out, say) was recorded as outcome `executed`, disposition `acted`. It now derives the new outcome
+  `provider_declined`, disposition `deferred`, with no attribution and no provider nonconformance.
+- **A confirmation id must be a non-empty string.** `null`, `42` or a whitespace-only string passed
+  the evidence contract; each is now an `evidence_contract` violation (an empty string already was).
+- **Unverified outcomes stay unverified.** A reached call whose evidence was never checked, or has
+  no result, scored `executed` with evidence PASS. It is now `execution_unverified`, disposition
+  `unknown`, evidence `NOT_REACHED`, charged to no one.
+- **Schema annotations no longer fail the provider.** `title`, `default` and `examples` failed the
+  whole provider definition. They are now reported as `annotations`; validation keywords that are
+  not evaluated at call time (`pattern`, `minLength`, the root type, nested and union types, …)
+  are reported as `unchecked`. `$ref`, `$defs`, `definitions`, `oneOf`, `anyOf`, `allOf` and `not`
+  still fail. `src/normalize.ts` is again byte-identical with interop-runtime's.
+
+### Changed
+- `Outcome` adds `provider_declined` and `execution_unverified`; `ActionDisposition` adds `unknown`.
+- `StepResults.definition` may carry `annotations` and `unchecked`.
+- The report serializes the definition disclosures under `provider.definition`
+  (`valid`, `violations`, `annotations`, `unchecked`).
+- New exports: `VALIDATION_COVERAGE`, type `DefinitionReport`.
+- `REPORT_GENERATOR_VERSION` is `0.2.0`.
+
+### Report identifier
+- `REPORT_VERSION` is now `provider-conformance-single-report/2`: the second version of the
+  single-provider contract, in a family of its own (decision D25). The closed vocabulary changed,
+  so `/1` no longer describes these reports. `provider-conformance-report/2` and `/3` already
+  belong to the trajectory lineage produced by interop-runtime, and a `/1.1` would read as
+  `/1`-compatible. Saved `/1` reports and the frozen `evidence/` artifacts are left as they are;
+  the `examples/` demo reports are regenerated under the new name.
+
 ## [0.1.0-alpha.3] - unreleased
 
 Ambiguous-task divergence experiment, the action-disposition refinement it surfaced, and the

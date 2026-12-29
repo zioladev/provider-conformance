@@ -18,7 +18,7 @@ at-scale matrix is the paid Phase VI service. The split:
 | Examples, docs, fixtures | Qualification reports as a service |
 
 The design rule that makes this split clean: the package produces the **atom** (one
-`provider-conformance-report/1`), and the hosted service **aggregates and schedules** it. The
+`provider-conformance-single-report/2`), and the hosted service **aggregates and schedules** it. The
 service never needs a different report format or a private fork of the logic — it runs the open
 machinery more, on more configurations, over time. Open stays genuinely useful; paid is
 "someone will pay to avoid running and maintaining the matrix themselves" (Phase VI's success

@@ -29,7 +29,8 @@ export type {
 export { PROVIDER_OWNED } from './types.ts';
 
 export { evaluatePath, evaluateDivergence, evaluateCase, providerGrade } from './engine.ts';
-export { validateDefinition, validateProvider, validateInput, normalizeDiscovered } from './normalize.ts';
+export { validateDefinition, validateProvider, validateInput, normalizeDiscovered, VALIDATION_COVERAGE } from './normalize.ts';
+export type { DefinitionReport } from './normalize.ts';
 export { ReferenceRuntime, REFERENCE_RUNTIME_ID } from './reference-runtime.ts';
 export type { RegisteredTool, RuntimeTool, WebMcpRuntime } from './reference-runtime.ts';
 export { detectWebMcpRuntime, findModelContext, captureBrowserVersion, CHROME_WEBMCP_RUNTIME_ID } from './webmcp-runtime.ts';

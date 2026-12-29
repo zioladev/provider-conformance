@@ -9,6 +9,7 @@ import type {
   Verdict,
 } from './types.ts';
 import { evaluateCase } from './engine.ts';
+import { validateProvider } from './normalize.ts';
 import { REPORT_GENERATOR, REPORT_GENERATOR_VERSION, REPORT_VERSION } from './report-version.ts';
 import type { ToolDef } from './types.ts';
 
@@ -42,6 +43,8 @@ export interface ProviderConformanceReport {
     name: string;
     providerDefHash: string;
     declaredTools: Array<{ name: string; effect: string }>;
+    /** The declared definition's validation and disclosures (0.2.0, D47). */
+    definition: { valid: boolean; violations: string[]; annotations: string[]; unchecked: string[] };
   };
   lane: { runtimeId: string; browserVersion: string | null; toolSurfaceHash: string };
   cases: Array<{
@@ -133,6 +136,7 @@ export function assembleReport(input: ReportInput): ProviderConformanceReport {
       name: input.providerName,
       providerDefHash,
       declaredTools: input.declaredTools.map((t) => ({ name: t.name, effect: t.effect })),
+      definition: validateProvider(input.declaredTools),
     },
     lane: { runtimeId: input.runtimeId, browserVersion: input.browserVersion, toolSurfaceHash },
     cases,

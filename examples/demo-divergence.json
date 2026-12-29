@@ -1,7 +1,7 @@
 {
-  "reportVersion": "provider-conformance-report/1",
+  "reportVersion": "provider-conformance-single-report/2",
   "reportGenerator": "@zioladev/provider-conformance",
-  "reportGeneratorVersion": "0.1.0",
+  "reportGeneratorVersion": "0.2.0",
   "generatedAt": "2026-08-09T00:00:00.000Z",
   "provider": {
     "name": "@example/sample-cafe",
@@ -15,7 +15,20 @@
         "name": "find_item",
         "effect": "read"
       }
-    ]
+    ],
+    "definition": {
+      "valid": true,
+      "violations": [],
+      "annotations": [
+        "description at place_order.item"
+      ],
+      "unchecked": [
+        "type at place_order",
+        "additionalProperties at place_order",
+        "type at find_item",
+        "additionalProperties at find_item"
+      ]
+    }
   },
   "lane": {
     "runtimeId": "reference-runtime/1",
@@ -34,7 +47,16 @@
           "observed": {
             "definition": {
               "valid": true,
-              "violations": []
+              "violations": [],
+              "annotations": [
+                "description at place_order.item"
+              ],
+              "unchecked": [
+                "type at place_order",
+                "additionalProperties at place_order",
+                "type at find_item",
+                "additionalProperties at find_item"
+              ]
             },
             "browserRuntime": {
               "ok": true
@@ -119,7 +141,16 @@
           "observed": {
             "definition": {
               "valid": true,
-              "violations": []
+              "violations": [],
+              "annotations": [
+                "description at place_order.item"
+              ],
+              "unchecked": [
+                "type at place_order",
+                "additionalProperties at place_order",
+                "type at find_item",
+                "additionalProperties at find_item"
+              ]
             },
             "browserRuntime": {
               "ok": true

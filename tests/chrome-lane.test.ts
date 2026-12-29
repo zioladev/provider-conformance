@@ -68,7 +68,7 @@ test('the SAME report contract populates from the Chrome lane, with browser prov
     cases: [c],
     generatedAt: '2026-08-09T00:00:00.000Z',
   });
-  assert.equal(report.reportVersion, 'provider-conformance-report/1', 'the report contract does not change with the lane');
+  assert.equal(report.reportVersion, 'provider-conformance-single-report/2', 'the report contract does not change with the lane');
   assert.equal(report.lane.runtimeId, 'chrome-webmcp');
   assert.equal(report.lane.browserVersion, 'Chrome/146.0.0.0 (fake)');
   assert.equal(report.summary.provider, 'PASS');

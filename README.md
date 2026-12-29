@@ -56,8 +56,9 @@ The abstraction isn't asserted — it's demonstrated, and the runs are frozen in
   discovery, read + state-changing execution, preserved evidence, and a browser-owned failure
   correctly isolated (`Browser Runtime: FAIL / Provider: PASS`).
 
-The report contract (`provider-conformance-report/1`) is **identical** across models and lanes.
-The lane changes; the measurement language does not.
+The report contract is **identical** across models and lanes. The lane changes; the measurement
+language does not. (Those runs were recorded under `provider-conformance-report/1`; 0.2.0 reports
+carry `provider-conformance-single-report/2`. See the CHANGELOG.)
 
 ## Design in one screen
 
@@ -76,8 +77,31 @@ Provider Surface → Normalized Tools → ModelConsumerAdapter → [ COMMON EXEC
 - **Two lanes, one contract:** an in-process reference runtime (deterministic, CI) and the real
   Chrome/WebMCP runtime — both populate the same report, never conflated.
 - **Outcome, disposition, divergence:** a first-class outcome vocabulary; an action disposition
-  (`acted` / `inspected` / `deferred` / `failed`); representational vs. behavioral divergence, so
-  *different ≠ wrong*.
+  (`acted` / `inspected` / `deferred` / `failed` / `unknown`); representational vs. behavioral
+  divergence, so *different ≠ wrong*.
+- **A returned result is not an executed action.** A call counts as `executed` only when its
+  evidence satisfies the `ExecutionResult` contract and reports `executed: true`, and a
+  state-changing result also carries a `confirmationId` that is a non-empty string. A provider
+  that validly answers `executed: false` (sold out, unavailable) yields `provider_declined`
+  (disposition `deferred`): nothing was done, and nobody is charged. A reached call whose evidence
+  was never checked, or has no result, is `execution_unverified` (disposition `unknown`): never
+  executed, never an evidence PASS, charged to no one.
+
+## Provider definitions: what is checked
+
+`validateDefinition` fails a definition only for a missing or invalid `effect`, an unsupported
+type, or composition outside the cross-model subset (`$ref`, `$defs`, `definitions`, `oneOf`,
+`anyOf`, `allOf`, `not`). Everything else is disclosed rather than failed:
+
+- **`annotations`:** `title`, `default`, `examples` and the other JSON Schema annotations, kept as
+  written. A `default` is never inserted into arguments.
+- **`unchecked`:** validation keywords that are fine to declare but are not evaluated at call
+  time, such as `minimum`, `maxLength` or `pattern`.
+
+At call time `validateInput` checks `required` on the input object, and a single (non-union) `type`
+and `enum` on its direct properties, and nothing more. The root type, nested and union types are
+listed as `unchecked`. `VALIDATION_COVERAGE` exports that statement, and the report carries the
+disclosures under `provider.definition`.
 
 Full specification: [`docs/`](./docs/).
 

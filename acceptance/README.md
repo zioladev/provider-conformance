@@ -1,5 +1,12 @@
 # Chrome/WebMCP acceptance lane
 
+> **Historical page.** The committed `chrome-webmcp-acceptance.html` embeds the library as it was
+> at the Aug 9, 2026 Canary acceptance run (0.1.0-alpha.3, emitting `provider-conformance-report/1`),
+> recorded in `evidence/chrome-webmcp-2026-08-09`. It is kept unchanged as that run's record and is
+> marked historical on the page itself. The current library (0.2.0) emits
+> `provider-conformance-single-report/2`. Rebuilding (below) replaces the page with one built from
+> the current library, which is not acceptance evidence until it is run again in Canary.
+
 The second validation dimension (docs §14): the **same** measurement language against the
 **real** browser runtime. The lane changes; the report contract does not.
 
@@ -24,7 +31,7 @@ The second validation dimension (docs §14): the **same** measurement language a
 - Live tool **registration** + **discovery** against real `document.modelContext`.
 - The common execution bridge uses actual **`RegisteredTool` handles** (never a name string).
 - **Read and state-changing** execution both work; provider **evidence is preserved**.
-- The report is `provider-conformance-report/1` with `runtimeId: chrome-webmcp` and the real
+- The report is the library's current contract (`provider-conformance-report/1` at the Aug 9 run) with `runtimeId: chrome-webmcp` and the real
   `browserVersion` — **the contract does not change because the lane changed.**
 - One **intentionally browser-owned failure** proves the isolation: `Browser Runtime: FAIL /
   Provider: PASS`.

@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { REPORT_VERSION } from '../src/report-version.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmpDir = join(root, 'dist-acceptance');
@@ -48,7 +49,7 @@ const html = `<!doctype html>
 <h1>Provider-conformance — Chrome/WebMCP acceptance lane</h1>
 <p><small>Open in a WebMCP-enabled Chrome (Canary + the WebMCP flag). Runs the same provider
 surface + pipeline through the real <code>document.modelContext</code>, producing
-<code>provider-conformance-report/1</code> with browser-runtime provenance — plus one
+<code>${REPORT_VERSION}</code> with browser-runtime provenance — plus one
 intentionally browser-owned failure. Lane: <code>chrome-webmcp</code>.</small></p>
 <button id="run">Run acceptance</button>
 <button id="copy">Copy report JSON</button>

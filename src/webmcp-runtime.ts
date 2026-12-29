@@ -3,7 +3,7 @@
 // detectWebMcpRuntime() adapts whatever the browser exposes (document.modelContext /
 // navigator.modelContextTesting / navigator.modelContext) to the SAME interface the common
 // bridge already speaks. No bridge/engine/report changes are needed — Chrome is just another
-// lane populating provider-conformance-report/1. The lane changes; the measurement language
+// lane populating the single-provider report (provider-conformance-single-report/2 since 0.2.0). The lane changes; the measurement language
 // does not.
 
 import type { RuntimeTool, WebMcpRuntime } from './reference-runtime.ts';

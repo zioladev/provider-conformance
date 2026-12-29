@@ -8,7 +8,8 @@ shape reference for provenance, nothing more.
 
 ## Design rules
 
-1. **Versioned.** `reportVersion: "provider-conformance-report/1"`. The outcome vocabulary
+1. **Versioned.** `reportVersion: "provider-conformance-single-report/2"` (0.2.0 on; 0.1.x
+   emitted `provider-conformance-report/1`, see D25). The outcome vocabulary
    (§04) and attribution catalog (§05) are closed *per version*. New categories → version bump.
 2. **Observed and derived are separate branches** (§04). Every derived judgment is
    re-computable from the observed facts stored beside it. A re-score never re-runs.
@@ -48,9 +49,9 @@ the second is what the runtime *exposed*. A mismatch is itself an observation (o
 
 ```jsonc
 {
-  "reportVersion": "provider-conformance-report/1",
+  "reportVersion": "provider-conformance-single-report/2",
   "reportGenerator": "@zioladev/provider-conformance",
-  "reportGeneratorVersion": "0.1.0",
+  "reportGeneratorVersion": "0.2.0",
   "generatedAt": "<ISO-8601>",
   "provider": {
     "name": "@example/cafe-provider",
@@ -136,5 +137,5 @@ matrix and stamped with a qualification statement:
 > cross-provider handoff, under the tested Chrome/runtime/model configurations.*
 
 Designing the schema as a stable contract now is what lets Phase IV *aggregate* rather than
-*redefine*. `provider-conformance-report/1` is the atom; the qualification report is the
+*redefine*. The single-provider report (`provider-conformance-single-report/2`) is the atom; the qualification report is the
 molecule.

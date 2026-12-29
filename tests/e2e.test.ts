@@ -52,7 +52,7 @@ test('the full report assembles and is well-formed', async () => {
     generatedAt: '2026-08-09T00:00:00.000Z',
   });
 
-  assert.equal(report.reportVersion, 'provider-conformance-report/1');
+  assert.equal(report.reportVersion, 'provider-conformance-single-report/2');
   assert.equal(report.summary.provider, 'PASS'); // no provider-owned failure across either case
   assert.equal(report.lane.runtimeId, 'reference-runtime/1');
   assert.equal(report.lane.browserVersion, null);
